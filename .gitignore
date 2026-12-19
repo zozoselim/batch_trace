@@ -441,3 +441,6 @@ dist/
 # Local environment files
 .env.*
 !.env.example
+
+# BatchTrace demo database
+!backend/BatchTrace.API/batchtrace.db
