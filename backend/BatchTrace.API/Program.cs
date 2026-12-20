@@ -46,6 +46,9 @@ builder.Services.AddScoped<NotificationObserver>();
 builder.Services.AddScoped<QualityInspectionService>();
 builder.Services.AddScoped<NotificationService>();
 
+// Register the customer service.
+builder.Services.AddScoped<CustomerService>();
+
 var jwtKey = builder.Configuration["Jwt:Key"]
     ?? throw new InvalidOperationException("JWT key is missing.");
 
