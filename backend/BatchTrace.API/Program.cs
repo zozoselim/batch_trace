@@ -31,6 +31,9 @@ builder.Services.AddScoped<CorrectionHistoryService>();
 // Register the supplier service.
 builder.Services.AddScoped<SupplierService>();
 
+// Register the raw material service.
+builder.Services.AddScoped<RawMaterialService>();
+
 var jwtKey = builder.Configuration["Jwt:Key"]
     ?? throw new InvalidOperationException("JWT key is missing.");
 
