@@ -2,6 +2,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using BatchTrace.API.Data;
+using BatchTrace.API.Patterns.Observer;
 using BatchTrace.API.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -39,6 +40,11 @@ builder.Services.AddScoped<ProductionService>();
 
 // Register the finished product service.
 builder.Services.AddScoped<FinishedProductService>();
+
+// Register the observer and quality inspection services.
+builder.Services.AddScoped<NotificationObserver>();
+builder.Services.AddScoped<QualityInspectionService>();
+builder.Services.AddScoped<NotificationService>();
 
 var jwtKey = builder.Configuration["Jwt:Key"]
     ?? throw new InvalidOperationException("JWT key is missing.");
